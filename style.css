@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Outfit:wght@600;800&display=swap');
+
+:root {
+    --orange: #ff6a00;
+    --dark-bg: #1a1a1a;
+    --glass: rgba(255, 255, 255, 0.05);
+    --gold-border: #d4af37;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark-bg);
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Animated Background */
+.bg-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top right, #2a1b0a, #1a1a1a);
+    z-index: -1;
+}
+
+.glow-orb {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: var(--orange);
+    filter: blur(150px);
+    opacity: 0.1;
+    animation: move 20s infinite alternate;
+}
+
+@keyframes move {
+    from { transform: translate(-10%, -10%); }
+    to { transform: translate(100%, 50%); }
+}
+
+/* Navbar */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 30px 5%;
+    position: fixed; width: 100%; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo { font-family: 'Outfit'; font-size: 24px; font-weight: 800; }
+.logo span { color: var(--orange); }
+
+/* Hero */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero-text { font-family: 'Outfit'; font-size: 4rem; margin-bottom: 10px; }
+.accent { color: var(--orange); }
+.hero-sub { font-size: 1.2rem; opacity: 0.8; margin-bottom: 40px; }
+
+/* The 3D BUTTONS System */
+.btn-3d {
+    position: relative;
+    display: inline-block;
+    padding: 15px 35px;
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 2px solid var(--gold-border);
+    box-shadow: 0 8px 0 #b34a00, 0 15px 20px rgba(0,0,0,0.4);
+    transition: all 0.1s ease;
+    margin: 10px;
+}
+
+.btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #b34a00, 0 8px 10px rgba(0,0,0,0.4);
+}
+
+/* Specific About Me 3D Skills Buttons (White Background style like image) */
+.skill-button-container {
+    display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 40px;
+}
+
+.btn-3d-skill {
+    background: #ffffff;
+    color: #333;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 3px solid #eee;
+    box-shadow: 0 10px 0 #ddd, 0 20px 30px rgba(255, 106, 0, 0.1);
+    cursor: default;
+    transition: 0.3s;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Portfolio */
+.section-title { text-align: center; font-size: 3rem; margin-bottom: 50px; font-family: 'Outfit'; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+.project-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 250px;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+.project-card img { width: 100%; height: 100%; object-fit: cover; }
+.project-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%;
+    padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    transform: translateY(100%); transition: 0.4s;
+}
+
+.project-card:hover .project-overlay { transform: translateY(0); }
+
+/* Review Slider */
+.review-box {
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 30px;
+    border: 2px solid var(--gold-border);
+    text-align: center;
+    margin: 40px auto;
+    max-width: 600px;
+}
+
+/* Contact Box */
+.contact-3d-box {
+    background: linear-gradient(135deg, #222, #111);
+    padding: 80px 40px;
+    border-radius: 40px;
+    text-align: center;
+    border: 2px solid var(--gold-border);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 768px) {
+    .hero-text { font-size: 2.5rem; }
+    .btn-3d-skill { padding: 10px 20px; font-size: 14px; }
+}/* --- Section Spacing & Layout --- */
+
+section {
+    padding: 120px 0; /* Increased top/bottom padding for clear separation */
+}
+
+/* About Me Section */
+.about {
+    margin-bottom: 60px; /* Extra gap after the skill buttons */
+}
+
+.about-desc {
+    max-width: 800px;
+    margin: 0 auto 50px auto; /* Centers the text and adds space before buttons */
+    text-align: center;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Featured Projects Section */
+.portfolio {
+    padding-top: 150px; /* Creates a large gap between About and Projects */
+    background: rgba(0, 0, 0, 0.2); /* Subtle background shift to define section */
+}
+
+.project-grid {
+    margin-top: 60px; /* Gap between "Featured Projects" title and the cards */
+}
+/* Enhanced Project Card Styles */
+.project-img-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.1); /* Subtle zoom effect on hover */
+}
+
+/* 3D Button Small Variant for Projects */
+.btn-3d.small {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 var(--dark-blue), 0 8px 10px rgba(0,0,0,0.3);
+}
+
+.btn-3d.small:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--dark-blue), 0 4px 5px rgba(0,0,0,0.3);
+}
+
+.project-overlay p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+}
+
+/* Client Reviews Section */
+.reviews {
+    padding: 150px 0; /* Consistent large gap for the slider */
+}
+
+.review-slider {
+    margin-top: 50px; /* Space between title and the 3D review box */
+}
+
+/* Contact Section */
+.contact {
+    padding-top: 100px;
+    padding-bottom: 150px;
+}
+
+/* Section Titles (Global) */
+.section-title {
+    text-align: center;
+    font-size: 3.5rem; /* Slightly larger for premium feel */
+    margin-bottom: 80px; /* Heavy gap between title and content */
+    font-family: 'Outfit';
+    letter-spacing: -1px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    section {
+        padding: 80px 0; /* Smaller gaps on mobile for better flow */
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+}/* --- Reduced Section Spacing --- */
+
+section {
+    /* Reduced from 120px/150px to 60px */
+    padding: 60px 0; 
+}
+
+/* About Me Section */
+.about {
+    padding-bottom: 40px;
+}
+
+.about-desc {
+    max-width: 800px;
+    margin: 0 auto 20px auto; /* Reduced bottom gap from 50px to 20px */
+    text-align: center;
+}
+
+/* Skill Buttons Gap */
+.skill-button-container {
+    margin-top: 20px; /* Brings buttons closer to the text */
+}
+
+/* Featured Projects Section */
+.portfolio {
+    padding-top: 40px; /* Reduced gap between About and Projects */
+}
+
+.project-grid {
+    margin-top: 30px; /* Reduced gap between title and cards */
+}
+
+/* Client Reviews Section */
+.reviews {
+    padding: 40px 0;
+}
+
+.review-slider {
+    margin-top: 20px; /* Brings slider closer to the section title */
+}
+
+/* Global Section Titles */
+.section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 30px; /* Reduced gap below the main headings */
+    font-family: 'Outfit';
+}
+
+/* Contact Section */
+.contact {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}:root {
+    --primary-blue: #007bff; /* Vibrant Electric Blue */
+    --dark-blue: #0056b3;    /* Depth color for 3D effect */
+    --pure-white: #ffffff;
+    --dark-bg: #0a0e14;      /* Deep navy/black background for contrast */
+    --gold-border: #ffffff;  /* Changed to white for a cleaner look */
+}
+
+/* --- 3D Action Buttons (Blue) --- */
+.btn-3d {
+    position: relative;
+    display: inline-block;
+    padding: 15px 35px;
+    background: var(--primary-blue);
+    color: var(--pure-white);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 2px solid var(--pure-white);
+    /* 3D "Shadow" using a darker blue */
+    box-shadow: 0 8px 0 var(--dark-blue), 0 15px 20px rgba(0,0,0,0.4);
+    transition: all 0.1s ease;
+    margin: 10px;
+}
+
+.btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 var(--dark-blue), 0 8px 10px rgba(0,0,0,0.4);
+}
+
+/* --- About Me Skill Buttons (White with Blue Text) --- */
+.btn-3d-skill {
+    background: var(--pure-white);
+    color: var(--primary-blue);
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: 3px solid #e0e0e0;
+    /* 3D "Shadow" using a light grey for the lift */
+    box-shadow: 0 10px 0 #cccccc, 0 20px 30px rgba(0, 123, 255, 0.15);
+    cursor: default;
+    transition: 0.3s;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Update Accent Text */
+.accent {
+    color: var(--primary-blue);
+}
+
+/* Update Animated Background Orbs to Blue */
+.glow-orb {
+    background: var(--primary-blue);
+    opacity: 0.15;
+}
+/* --- Section Divider Style --- */
+
+.section-divider {
+    height: 2px;
+    width: 100%;
+    /* Gradient that fades from transparent to blue to transparent */
+    background: linear-gradient(
+        90deg, 
+        transparent 0%, 
+        var(--primary-blue) 50%, 
+        transparent 100%
+    );
+    margin-top: 40px; /* Space above the line */
+    margin-bottom: -20px; /* Brings the About section slightly closer */
+    opacity: 0.6;
+    border-radius: 50%;
+}
+
+/* Optional: Add a small decorative diamond or dot in the center */
+.section-divider::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--primary-blue);
+    border: 2px solid var(--pure-white);
+    border-radius: 50%;
+}
